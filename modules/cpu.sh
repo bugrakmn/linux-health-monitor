@@ -1,54 +1,25 @@
 #!/usr/bin/env bash
+# modules/cpu.sh — CPU yük kontrolü
+#
+# 1 dakikalık load average'ı çekirdek sayısına normalize ederek
+# yaklaşık bir "kullanım yüzdesi" üretir. load1 == cores ise %100 sayılır.
+#
+#   CPU_WARN_THRESHOLD=70 CPU_CRIT_THRESHOLD=90 ./bin/health-check.sh
 
-set -o errexit
-set -o nounset
-set -o pipefail
+check_cpu() {
+    local warn_threshold="${CPU_WARN_THRESHOLD:-70}"
+    local crit_threshold="${CPU_CRIT_THRESHOLD:-90}"
+    local cores load1 load_pct status="OK"
 
-##
-# Show CPU model
-##
-show_cpu_model() {
-    echo "CPU Model : $(lscpu | awk -F: '/Model name/ {gsub(/^[ \t]+/, "", $2); print $2}')"
-}
+    cores=$(nproc)
+    load1=$(awk '{print $1}' /proc/loadavg)
+    load_pct=$(awk -v l="$load1" -v c="$cores" 'BEGIN { printf "%.0f", (l/c)*100 }')
 
-##
-# Show CPU architecture
-##
-show_cpu_architecture() {
-	:
-}
+    if (( load_pct >= crit_threshold )); then
+        status="CRIT"
+    elif (( load_pct >= warn_threshold )); then
+        status="WARN"
+    fi
 
-##
-# Show CPU cores
-##
-show_cpu_cores() {
-	:
-}
-
-##
-# Show CPU threads
-##
-show_cpu_threads() {
-	:
-}
-
-##
-# Show CPU usage
-##
-show_cpu_usage() {
-	:
-}
-
-##
-# Show load average
-##
-show_load_average() {
-	:
-}
-
-##
-# Show CPU summary
-##
-show_cpu_summary() {
-	:
+    echo "CPU|${status}|${load_pct}|load1=${load1},cores=${cores}"
 }
