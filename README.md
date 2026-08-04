@@ -1,5 +1,7 @@
 # linux-health-monitor
 
+![CI](https://github.com/bugrakmn/linux-health-monitor/actions/workflows/ci.yml/badge.svg)
+
 Linux sunucular için bağımlılıksız (sadece bash + coreutils), modüler bir sağlık kontrol aracı. Disk, CPU, RAM kullanımını ve uptime bilgisini tek komutla raporlar; eşik aşımlarını exit code ile dışarıya bildirir, böylece cron/monitoring sistemlerine kolayca bağlanabilir.
 
 ## Neden
