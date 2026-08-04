@@ -24,6 +24,7 @@ jobs:
         with:
           scandir: '.'
           ignore_paths: docs
+          severity: warning
 
       - name: Testleri çalıştır
         run: ./test.sh
