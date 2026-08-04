@@ -8,7 +8,7 @@ set -o pipefail
 # Show CPU model
 ##
 show_cpu_model() {
-	:
+    echo "CPU Model : $(lscpu | awk -F: '/Model name/ {gsub(/^[ \t]+/, "", $2); print $2}')"
 }
 
 ##
