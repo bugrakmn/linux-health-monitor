@@ -1,0 +1,32 @@
+name: CI
+
+# Her main'e push'ta ve her PR'da çalışır
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: Test & Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repoyu checkout et
+        uses: actions/checkout@v4
+
+      - name: Script'lere çalıştırma izni ver
+        run: chmod +x bin/health-check.sh modules/*.sh test.sh
+
+      - name: ShellCheck ile statik analiz
+        uses: ludeeus/action-shellcheck@master
+        with:
+          scandir: '.'
+          ignore_paths: docs
+
+      - name: Testleri çalıştır
+        run: ./test.sh
+
+      - name: Örnek çıktıyı göster (bilgi amaçlı)
+        run: ./bin/health-check.sh
